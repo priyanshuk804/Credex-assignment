@@ -4,9 +4,9 @@ import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import api from "@/lib/api";
 import { motion } from "framer-motion";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Share2, DollarSign, TrendingDown, AlertCircle, Copy, Check } from "lucide-react";
+import { Share2, DollarSign, TrendingDown, AlertCircle, Check } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 
 interface AuditData {

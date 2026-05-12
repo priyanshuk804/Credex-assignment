@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, CheckCircle2, TrendingDown, Shield, Zap } from "lucide-react";
+import { ArrowRight, TrendingDown, Shield, Zap } from "lucide-react";
 
 export default function Home() {
   return (
@@ -103,7 +103,7 @@ export default function Home() {
                 </div>
               </div>
               <p className="text-muted-foreground mb-4">
-                "We were paying for Cursor, Copilot, and ChatGPT for every dev. The audit helped us consolidate to Cursor and API keys."
+                &quot;We were paying for Cursor, Copilot, and ChatGPT for every dev. The audit helped us consolidate to Cursor and API keys.&quot;
               </p>
               <div className="pt-4 border-t border-border flex justify-between items-center">
                 <span className="text-sm font-medium">Saved</span>
@@ -127,7 +127,7 @@ export default function Home() {
                 </div>
               </div>
               <p className="text-muted-foreground mb-4">
-                "Switched from per-seat Claude Pro to Anthropic API via a shared interface. Unbelievable cost reduction without losing quality."
+                &quot;Switched from per-seat Claude Pro to Anthropic API via a shared interface. Unbelievable cost reduction without losing quality.&quot;
               </p>
               <div className="pt-4 border-t border-border flex justify-between items-center">
                 <span className="text-sm font-medium">Saved</span>

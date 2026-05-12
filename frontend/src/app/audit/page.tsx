@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useForm, useFieldArray } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
@@ -81,9 +81,10 @@ export default function AuditFormPage() {
       } else {
         setError("Failed to create audit. Please try again.");
       }
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error(err);
-      setError(err.response?.data?.message || "An error occurred while submitting the audit.");
+      const errorMessage = err instanceof Error ? (err as any).response?.data?.message : "An error occurred";
+      setError(errorMessage || "An error occurred while submitting the audit.");
     } finally {
       setIsSubmitting(false);
     }
@@ -125,7 +126,7 @@ export default function AuditFormPage() {
             <div className="space-y-2">
               <Label htmlFor="primaryUseCase">Primary AI Use Case <span className="text-red-500">*</span></Label>
               <Select 
-                onValueChange={(value) => form.setValue("primaryUseCase", value as any)} 
+                onValueChange={(value) => form.setValue("primaryUseCase", value as FormValues['primaryUseCase'])} 
                 defaultValue={form.getValues("primaryUseCase")}
               >
                 <SelectTrigger>
@@ -157,7 +158,7 @@ export default function AuditFormPage() {
           <CardContent className="space-y-6">
             {fields.length === 0 && (
               <div className="text-center p-8 border border-dashed rounded-lg text-muted-foreground">
-                No tools added yet. Click "Add Tool" to get started.
+                No tools added yet. Click &quot;Add Tool&quot; to get started.
               </div>
             )}
             {form.formState.errors.tools?.root && (
