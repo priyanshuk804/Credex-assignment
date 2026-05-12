@@ -13,6 +13,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter }
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Trash2, Plus, ArrowRight, Loader2 } from "lucide-react";
 import api from "@/lib/api";
+import axios from "axios";
 
 const toolOptions = [
   "Cursor", "GitHub Copilot", "Claude", "ChatGPT", 
@@ -83,8 +84,13 @@ export default function AuditFormPage() {
       }
     } catch (err: unknown) {
       console.error(err);
-      const errorMessage = err instanceof Error ? (err as any).response?.data?.message : "An error occurred";
-      setError(errorMessage || "An error occurred while submitting the audit.");
+      let errorMessage = "An error occurred while submitting the audit.";
+      if (axios.isAxiosError(err)) {
+        errorMessage = err.response?.data?.message || errorMessage;
+      } else if (err instanceof Error) {
+        errorMessage = err.message;
+      }
+      setError(errorMessage);
     } finally {
       setIsSubmitting(false);
     }
