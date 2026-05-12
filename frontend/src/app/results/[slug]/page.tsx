@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
-import axios from "axios";
+import api from "@/lib/api";
 import { motion } from "framer-motion";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -41,7 +41,7 @@ export default function ResultsPage() {
   useEffect(() => {
     const fetchAudit = async () => {
       try {
-        const response = await axios.get(`http://localhost:5000/api/audits/${slug}`);
+        const response = await api.get(`/api/audits/${slug}`);
         if (response.data.success) {
           setData(response.data.data);
         }

@@ -12,7 +12,7 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Trash2, Plus, ArrowRight, Loader2 } from "lucide-react";
-import axios from "axios";
+import api from "@/lib/api";
 
 const toolOptions = [
   "Cursor", "GitHub Copilot", "Claude", "ChatGPT", 
@@ -73,7 +73,7 @@ export default function AuditFormPage() {
         tools: data.tools
       };
 
-      const response = await axios.post("http://localhost:5000/api/audits", payload);
+      const response = await api.post("/api/audits", payload);
       
       if (response.data.success) {
         reset(); // Clear local storage on success

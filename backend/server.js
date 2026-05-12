@@ -26,10 +26,26 @@ app.get('/health', (req, res) => {
   res.status(200).json({ status: 'ok', message: 'API is running' });
 });
 
-// Start Server
-const PORT = process.env.PORT || 5000;
+// For Vercel, we export the app
+export default app;
 
-app.listen(PORT, async () => {
-  await connectDB();
-  console.log(`Server running on port ${PORT}`);
-});
+// Only start the server if we're not on Vercel (e.g. local development)
+if (process.env.NODE_ENV !== 'production' || !process.env.VERCEL) {
+  const PORT = process.env.PORT || 5000;
+  
+  const startServer = async () => {
+    try {
+      await connectDB();
+      app.listen(PORT, () => {
+        console.log(`Server running on port ${PORT}`);
+      });
+    } catch (error) {
+      console.error('Failed to start server:', error);
+    }
+  };
+
+  startServer();
+} else {
+  // Ensure DB is connected in production/Vercel
+  connectDB();
+}
